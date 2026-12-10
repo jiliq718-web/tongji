@@ -24,6 +24,7 @@ const COLS = [
   ["total_withdrawals", ["总取款金额", "Tổng rút", "Tổng tiền rút"]],
   ["internal_profit", ["内盘盈亏", "Lãi trong nhà"]],
   ["external_profit", ["外盘盈亏", "Lãi ngoài nhà"]],
+  ["member_profit", ["会员盈亏", "会员输赢", "会员盈亏额"]],
   ["storage_diff", ["存提差", "Chênh lệch lưu trữ"]],
   ["total_profit", ["总盈亏", "总盈亏额", "Tổng lãi", "Tổng lãi/lỗ"]],
   ["profit_percent", ["利润百分比", "LN %", "Tỷ lệ lợi nhuận"]],
@@ -32,7 +33,7 @@ const COLS = [
   ["cooperation_status", ["合作状态", "Trạng thái hợp tác"]]
 ];
 
-const NUMERIC_FIELDS = COLS.slice(2, 18).map(c => c[0]);
+const NUMERIC_FIELDS = COLS.slice(2, 19).map(c => c[0]);
 
 let db = null;
 let currentRows = [];
@@ -1097,7 +1098,7 @@ function render() {
 
   if (!visibleRows.length) {
     body.innerHTML =
-      '<tr><td colspan="20" class="empty">没有符合筛选条件的数据。</td></tr>';
+      '<tr><td colspan="21" class="empty">没有符合筛选条件的数据。</td></tr>';
     updateStatsPagination(0, totalPages);
     return;
   }
@@ -1117,6 +1118,7 @@ function render() {
     "total_withdrawals",
     "internal_profit",
     "external_profit",
+    "member_profit",
     "storage_diff",
     "total_profit",
     "handling_fee"
